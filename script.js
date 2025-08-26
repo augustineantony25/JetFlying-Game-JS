@@ -5,9 +5,9 @@ let sound_point = new Audio('sounds effect/point.mp3');
 let sound_die = new Audio('sounds effect/die.mp3');
 
 // 🔊 New sounds
-let sound_idle = new Audio('sounds effect/plane_acce.mp3');     // idle engine sound
-let sound_accel = new Audio('sounds effect/plane_acce.mp3');   // accelerating jet sound
-let sound_bg = new Audio('sounds effect/bg_music.mp3');         // background music
+let sound_idle = new Audio('sounds effect/plane_acce.mp3');
+let sound_accel = new Audio('sounds effect/plane_acce.mp3');
+let sound_bg = new Audio('sounds effect/bg_music.mp3');
 
 // Loop idle + bg
 sound_idle.loop = true;
@@ -25,27 +25,32 @@ img.style.display = 'none';
 message.classList.add('messageStyle');
 
 document.addEventListener('keydown', (e) => {
-    if (e.key == 'Enter' && game_state != 'Play') {
-        document.querySelectorAll('.pipe_sprite').forEach((e) => e.remove());
-        img.style.display = 'block';
-        bird.style.top = '40vh';
-        game_state = 'Play';
-        message.innerHTML = '';
-        score_title.innerHTML = 'Score : ';
-        score_val.innerHTML = '0';
-        message.classList.remove('messageStyle');
-
-        // 🎶 Start sounds
-        sound_idle.play();
-        sound_bg.play();
-
-        play();
+    if (e.key === 'Enter' && game_state !== 'Play') {
+        startGame();
     }
 });
 
+// 🟢 Start Game Function
+function startGame() {
+    document.querySelectorAll('.pipe_sprite').forEach((e) => e.remove());
+    img.style.display = 'block';
+    bird.style.top = '40vh';
+    game_state = 'Play';
+    message.innerHTML = '';
+    score_title.innerHTML = 'Score : ';
+    score_val.innerHTML = '0';
+    message.classList.remove('messageStyle');
+
+    // 🎶 Start sounds
+    sound_idle.play();
+    sound_bg.play();
+
+    play();
+}
+
 function play() {
     function move() {
-        if (game_state != 'Play') return;
+        if (game_state !== 'Play') return;
         let pipes = document.querySelectorAll('.pipe_sprite');
         pipes.forEach((element) => {
             let pipe_props = element.getBoundingClientRect();
@@ -61,7 +66,7 @@ function play() {
                     bird_props.top + bird_props.height > pipe_props.top
                 ) {
                     game_state = 'End';
-                    message.innerHTML = 'Game Over'.fontcolor('red') + '<br>Press Enter To Restart';
+                    message.innerHTML = 'Game Over'.fontcolor('red') + '<br>Press Enter or Tap to Restart';
                     message.classList.add('messageStyle');
                     img.style.display = 'none';
 
@@ -76,7 +81,7 @@ function play() {
                     if (
                         pipe_props.right < bird_props.left &&
                         pipe_props.right + move_speed >= bird_props.left &&
-                        element.increase_score == '1'
+                        element.increase_score === '1'
                     ) {
                         score_val.innerHTML = +score_val.innerHTML + 1;
                         sound_point.play();
@@ -91,25 +96,31 @@ function play() {
 
     let bird_dy = 0;
     function apply_gravity() {
-        if (game_state != 'Play') return;
+        if (game_state !== 'Play') return;
         bird_dy += grativy;
 
+        // Keyboard Controls
         document.addEventListener('keydown', (e) => {
-            if (e.key == 'ArrowUp' || e.key == ' ') {
-                img.src = 'images/jet.png';
-                bird_dy = -7.6;
-
-                // 🔊 Play accel sound (short burst)
-                sound_accel.currentTime = 0;
-                sound_accel.play();
+            if (e.key === 'ArrowUp' || e.key === ' ') {
+                flap();
             }
         });
 
-        document.addEventListener('keyup', (e) => {
-            if (e.key == 'ArrowUp' || e.key == ' ') {
-                img.src = 'images/jet.png';
-            }
-        });
+        // Mobile Touch Controls 
+        document.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevent scrolling
+            flap();
+        }, { passive: false });
+
+        // Flap function (for both touch & key)
+        function flap() {
+            img.src = 'images/jet.png';
+            bird_dy = -7.6;
+
+            // 🔊 Play accel sound (short burst)
+            sound_accel.currentTime = 0;
+            sound_accel.play();
+        }
 
         if (bird_props.top <= 0 || bird_props.bottom >= background.bottom) {
             game_state = 'End';
@@ -118,6 +129,7 @@ function play() {
             message.classList.remove('messageStyle');
             return;
         }
+
         bird.style.top = bird_props.top + bird_dy + 'px';
         bird_props = bird.getBoundingClientRect();
         requestAnimationFrame(apply_gravity);
@@ -128,7 +140,7 @@ function play() {
     let pipe_gap = 35;
 
     function create_pipe() {
-        if (game_state != 'Play') return;
+        if (game_state !== 'Play') return;
 
         if (pipe_seperation > 115) {
             pipe_seperation = 0;
@@ -152,3 +164,10 @@ function play() {
     }
     requestAnimationFrame(create_pipe);
 }
+
+// Mobile Tap to Restart 
+document.addEventListener('touchend', () => {
+    if (game_state === 'End') {
+        window.location.reload();
+    }
+});

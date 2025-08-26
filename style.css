@@ -78,14 +78,16 @@
 
 .message {
   position: absolute;
-  z-index: 200;  /* always above clouds & pipes */
+  z-index: 200;
   color: black;
-  top: 30%;
+  top: 40%;
   left: 50%;
-  font-size: 4em;
+  font-size: 3em;
   transform: translate(-50%, -50%);
   text-align: center;
+  user-select: none; 
 }
+
 
 .messageStyle {
   background: white;
