@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:"Noto Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+;
+}
+
+.background {
+  height: 100vh;
+  width: 100vw;
+  background: url('images/background-img.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.bird {
+  height: 100px;
+  width: 130px;
+  position: fixed;
+  top: 40vh;
+  left: 30vw;
+  z-index: 150; /* above pipes but below text */
+}
+
+/* Lower Pipe → Tall, dark building (harder game) */
+.pipe_lower {
+  position: fixed;
+  left: 100vw;
+  top: 30vh;            /* starts higher to reduce gap */
+  height: 80vh;         /* taller = harder */
+  width: 8vw;           /* wider = harder */
+
+  background:
+    repeating-linear-gradient(
+      #111 0 15px,
+      transparent 15px 30px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #111 0 15px,
+      transparent 15px 30px
+    ),
+    linear-gradient(to bottom, #2e2e2e, #0d0d0d);
+
+  border: 3px solid #000;
+  z-index: 50;
+}
+
+/* Upper Pipe → Big, dense fluffy cloud */
+.pipe_upper {
+  position: fixed;
+  left: 100vw;
+  top: 10vh;           /* moved further down so it doesn’t block score */
+  height: 55vh;
+  width: 45vw;
+
+  background: #fff;
+  border-radius: 50%;
+
+  /* Densely packed puffs */
+  box-shadow:
+    -80px 20px 0 -10px #fff,
+    -40px -20px 0 -10px #fff,
+    0 -25px 0 -10px #fff,
+    40px -20px 0 -10px #fff,
+    80px 20px 0 -10px #fff,
+    -60px 40px 0 -10px #fff,
+    60px 40px 0 -10px #fff;
+
+  border: 2px solid #ddd;
+  z-index: 50;
+}
+
+.message {
+  position: absolute;
+  z-index: 200;  /* always above clouds & pipes */
+  color: black;
+  top: 30%;
+  left: 50%;
+  font-size: 4em;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.messageStyle {
+  background: white;
+  padding: 30px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  border-radius: 5%;
+}
+
+.score {
+  position: fixed;
+  z-index: 200;  /* always above clouds & pipes */
+  height: 10vh;
+  font-size: 10vh;
+  font-weight: 100;
+  color: white;
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: black;
+  top: 0;
+  left: 0;
+  margin: 10px;
+}
+
+.score_val {
+  color: rgb(222, 0, 0);
+  font-family: "Ubuntu", sans-serif;
+  font-weight: 9 00;
+  font-style: normal;;
+}
+
+@media only screen and (max-width: 1080px) {
+  .message {
+    font-size: 50px;
+    top: 50%;
+    white-space: nowrap;
+  }
+  .score {
+    font-size: 8vh;
+  }
+  .bird {
+    width: 120px;
+    height: 90px;
+  }
+  .pipe_lower {
+    width: 12vw;
+    height: 85vh;    /* taller in mobile */
+  }
+  .pipe_upper {
+    width: 55vw;
+    height: 25vh;
+    top: 12vh;       /* also moved down in mobile */
+  }
+}
